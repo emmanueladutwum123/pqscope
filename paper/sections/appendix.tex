@@ -31,11 +31,56 @@ any digit is typed into the paper's sources. The data come from these runs:
 \end{itemize}
 
 \section{Generative AI}
+\label{app:genai}
 
-\textbf{[To be completed by the author before submission: state which
-generative AI tools were used in this work, for what (for example writing
-code, analysis scripts, or drafting and editing text), and how their output
-was checked.]}
+We used generative AI throughout this work, so we say where, because it bears on
+how far each result can be trusted. The only tool was Claude Code, Anthropic's
+agentic coding assistant, which runs on Anthropic's Claude models.
+% To name model versions, add them to ALLOWED in check_numbers.py first.
+
+\paragraph{Software.} Claude Code wrote and revised code across the
+repository at the author's direction: \tool{}'s five discovery layers, rule
+packs, policy engine, risk score, reconciliation, output formats and tests,
+and also the evaluation harness, the measurement and benchmark scripts, and
+\texttt{paper/gen.py}. The author set the research questions, the design and
+the milestones, and reviewed the changes.
+
+\paragraph{Data that evaluates the tool.} AI assistance also reached the
+labels that \tool{} is scored against, and that is the use readers most need
+to know about. The RQ1 corpus cases and their labels were written by the
+author with Claude Code. The Java, C and JavaScript cases came from a
+generator that turns a marker on a source line into a label. Since the same
+author, working with the same assistant, wrote both the rules and the labels,
+RQ1 measures agreement with one labeling convention (\S\ref{sec:rq1}). Both
+annotators in the audit of \S\ref{sec:rq3} were AI assistants, and the author
+decided the cases they disagreed on. Claude Code also ran the literature
+search behind \S\ref{sec:related}, and each reference was then checked against
+its source.
+
+\paragraph{Text.} Claude Code drafted and edited the paper's prose. No number
+in the paper was typed into the text, by the assistant or anyone else. Each
+one is computed from the released data by \texttt{paper/gen.py}, a check fails
+the build if a digit appears in the prose, and where the text describes the
+data in words, \texttt{gen.py} tests the claim and stops the build if the data
+contradict it.
+
+\paragraph{How the output was checked.} We relied on checks that do not
+depend on the assistant's judgment. These are: the test suite, run with Go's
+race detector; the labeled corpus, scored on every test run; integration tests
+of the probes against real OpenSSL~3.5, Go and OpenSSH servers; key,
+ciphertext and signature sizes cross-checked against the Go standard library,
+CIRCL and OpenSSL~3.5; a knowledge base that rejects any entry without a
+citation; validation of every CBOM and SARIF file against the official
+schemas; a second, separate implementation that recomputes every RQ1 summary
+from the per-item outcomes; and competitor tools that are pinned and never see
+the labels. These checks catch errors in code and arithmetic. They cannot make
+labels written with the same assistant independent of the rules, which is why
+we release every label, every per-item outcome and the competitors' raw output
+for others to re-label.
+
+\paragraph{Responsibility.} No AI tool is an author of this paper. The author
+directed the work, reviewed its results, and takes full responsibility for its
+content, including any error an AI tool introduced.
 
 \section{Emulated-Link Handshakes}
 \label{app:netem}
