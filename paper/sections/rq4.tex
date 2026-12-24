@@ -3,9 +3,9 @@
 
 \subsection{Method}
 
-\paragraph{Primitives.} We timed key generation, encapsulation and
-decapsulation (or signing and verification) for the classical and
-post-quantum schemes in Table~\ref{tab:rq4-primitives}, using Go's standard
+\paragraph{Primitives.} For every classical and post-quantum scheme in
+Table~\ref{tab:rq4-primitives} we timed key generation, then encapsulate and
+decapsulate for the KEMs or sign and verify for the signature schemes, with Go's standard
 library and CIRCL~\cite{circl} (\data{rqfour-circl}). X25519 and P-256 are
 measured in KEM roles: encapsulation is the responder's work (parse the peer
 key, generate an ephemeral key, derive the secret) and decapsulation the
@@ -21,10 +21,10 @@ Go~\data{rqfour-go}.
 each implementation's output and compared with two independent sources: the
 knowledge base's sizes and OpenSSL~3.5's output for the same parameter set.
 
-\paragraph{Handshakes.} A Go TLS~1.3 server with an ECDSA P-256 certificate
-and session resumption off serves three clients: one offering only X25519,
-one offering only X25519MLKEM768, and Go's default client, which sends key
-shares for both. We record the ClientHello and ServerHello sizes from the
+\paragraph{Handshakes.} Our server is written in Go, speaks TLS~1.3, presents
+a P-256 ECDSA certificate and has session resumption turned off. Three clients
+connect to it: one that offers only X25519, one that offers only
+X25519MLKEM768, and Go's default client, which sends a key share for each. We record the ClientHello and ServerHello sizes from the
 record headers, the bytes each side sends, and the time from an established
 TCP connection to a usable TLS connection. On the host, each client makes
 \data{rqfour-host-n} handshakes over loopback. In a Linux container
@@ -57,10 +57,10 @@ shares, \data{rqfour-ch-default}. Even the hybrid ClientHello fits in one TCP
 segment at an MTU of \data{rqfour-mtu} (\data{rqfour-mss} bytes of payload).
 The ServerHello grows from \data{rqfour-sh-classical} to
 \data{rqfour-sh-hybrid} bytes. Altogether a hybrid handshake moves
-\data{rqfour-handshake-bytes-extra} more bytes. Post-quantum signatures would
-cost more: an ML-DSA-65 signature is \data{rqfour-size-ml-dsa-65-sig} bytes
-against \data{rqfour-size-rsa-2048-sig} for RSA-2048, before counting the
-public key in each certificate of the chain.
+\data{rqfour-handshake-bytes-extra} more bytes. Signatures are where the real
+growth lies. An ML-DSA-65 signature takes \data{rqfour-size-ml-dsa-65-sig}
+bytes where RSA-2048 needs \data{rqfour-size-rsa-2048-sig}, and that is before
+each certificate in the chain adds its public key.
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
@@ -94,8 +94,8 @@ inside a virtual machine, and draw no conclusion from it. Measurements on real
 networks find no meaningful latency cost~\cite{wickramasinghe2026,kampanakis2024}.
 None of the \data{rqfour-docker-handshakes} emulated handshakes failed.
 
-The larger cost is still ahead. An ML-DSA-65 signature is
-\data{rqfour-mldsa65-sig-vs-rsa2048} the size of an RSA-2048 one, and every
-certificate in a chain carries a key and a signature; no federal endpoint we
+The bigger bill has not arrived yet. Swapping RSA-2048 for ML-DSA-65 grows
+each signature \data{rqfour-mldsa65-sig-vs-rsa2048}, and a certificate chain
+carries a key and a signature at every link; no federal endpoint we
 measured uses a post-quantum certificate yet. Our measurements come from one
 machine and do not include middleboxes that mishandle large ClientHellos.

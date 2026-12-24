@@ -12,9 +12,9 @@ algorithms a quantum computer breaks. The open-source inventory tools we
 compare in \S\ref{sec:rq1} (CBOMkit~\cite{cbomkit},
 cryptoscan-pqc~\cite{cryptoscanpqc}, pqc-migration-audit~\cite{pqcaudit} and
 Semgrep's rules~\cite{semgrep}) each cover one or two layers.
-Olewinski et al.\ survey open-source cryptographic asset discovery tools and
-find the landscape fragmented across categories~\cite{olewinski2026}; our
-corpus measures that fragmentation as recall per layer. Other work covers
+Olewinski et al.\ evaluate open-source tools for cryptographic asset
+discovery in PQC readiness assessment~\cite{olewinski2026}; our corpus adds a
+per-layer measure of recall. Other work covers
 single layers in depth: Kestrel detects ML-KEM and ML-DSA implementations in
 stripped binaries from their constant tables~\cite{junaid2026}, and Cho et al.\
 flag quantum-vulnerable TLS from captured traffic~\cite{cho2026}. \tool{}'s
@@ -53,11 +53,11 @@ HTTPS itself~\cite{singanamalla2020}, and
 certificate measurement at Internet scale goes back to
 Durumeric et al.~\cite{durumeric2013https}.
 
-\paragraph{Cost of post-quantum handshakes.} Paquin et al.\ benchmark post-quantum
-key exchange and signatures in TLS under emulated network
-conditions~\cite{paquin2020}, Sikeridis et al.\ study post-quantum
-authentication in TLS~1.3~\cite{sikeridis2020}, and Kampanakis and
-Childs-Klein measure the effect on time to last byte of real
+\paragraph{Cost of post-quantum handshakes.} Paquin et al.\ ran post-quantum key
+exchange and signatures in TLS over emulated links with added delay and
+loss~\cite{paquin2020}. Sikeridis et al.\ looked at what post-quantum
+certificates cost a TLS~1.3 handshake~\cite{sikeridis2020}, and Kampanakis and
+Childs-Klein measured how time to last byte changes on real
 connections~\cite{kampanakis2024}. The sizes of the NIST schemes follow from
 their specifications~\cite{fips203,fips204,fips205}. RQ4 repeats the
 measurement for the standardized hybrid group in a production TLS stack, the
