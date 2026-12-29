@@ -16,9 +16,11 @@ appendices hold the sections IMC requires: Ethics, Open Science and Generative A
 **Before submitting:**
 
 - Generative AI appendix (`sections/appendix.tex`): written. When the blind relabeling goes
-  into RQ1, update it. **Alexander Abakah (co-author) used AI tools while labeling his blind
-  sample**, so the appendix has to say so, naming the tool and how it was used, and the RQ1 text
-  can't call his labels a purely human or AI-free reading. Its sentence "The only tool was
+  into RQ1, update it. **The blind labels returned by Alexander Abakah (co-author) were produced
+  entirely by an AI model** (he reports "GPT 6.3 Astra light"; confirm the exact identifier).
+  They are an AI labeler, not a human one: report them, if at all, separately as a cross-model
+  check, never as human agreement, and name the model in the appendix. The human check needs
+  two non-author labelers who use no AI. Its sentence "The only tool was
   Claude Code" stops being true then.
 - Create the anonymized artifact repository with [Anonymous GitHub](https://anonymous.4open.science)
   and put its link on the submission site. It exists:
