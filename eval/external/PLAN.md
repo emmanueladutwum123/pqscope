@@ -33,8 +33,24 @@ the in-house corpus?*
 4. **Report everything.** Every benchmark we start goes in the paper or the appendix, including
    the ones where pqscope loses. Java is the expected weak spot (CBOMkit already beats pqscope
    there in RQ1).
-5. **No hand-typed numbers.** Results go to `paper/data/rqx_*.csv`, and `paper/gen.py` turns
+5. **Precision only where it can be checked.** A misuse benchmark labels misuses, not every
+   use, so an unmatched finding may be a real use the benchmark never labeled. Report
+   precision and F1 only for benchmarks whose inventory is complete, or where every unmatched
+   finding has been checked by hand. Otherwise report recall only and say why.
+6. **Pilot data is not fresh data.** CryptoAPI-Bench, CamBench and the OWASP Benchmark were
+   already used in an AI-assisted Java pilot (see below). They are reported separately as a
+   pilot and never counted as unseen.
+7. **No hand-typed numbers.** Results go to `paper/data/rqx_*.csv`, and `paper/gen.py` turns
    them into `\data{...}` macros, as for every other result.
+
+## Pilot (already run)
+
+Alexander ran an AI-assisted Java pilot on CryptoAPI-Bench, CamBench and the OWASP Benchmark
+before this plan existed. It goes in `eval/external/pilot/`, with the pqscope commit it ran on,
+each tool's raw output, the scoring script and a note on how AI tools were used. It is reported
+in the appendix as a pilot, clearly separated from the formal evaluation, and it informed the
+breakdowns below. If the pilot's pqscope commit differs from `external-freeze-v1` in `rules/`,
+`internal/discover/` or `internal/knowledge/`, say so.
 
 ## Candidate benchmarks
 
@@ -61,8 +77,10 @@ mapping is the risky part, so write it carefully.
 | PyCryptoBench (Frantz et al., Cryptolation) | Python | 1,836 cases (full paper) / 228 (NDSS'22 poster) | Fills the Python gap; find the official repository |
 | OWASP Benchmark (Java) | Java | weak-crypto and weak-hash categories only | Crypto is a small subset; only if time allows |
 
-Suggested order: Cryben and CodeAnt (if available), then ApacheCryptoAPI-Bench and
-PyCryptoBench (real code and Python), then CryptoAPI-Bench.
+Formal evaluation, in order: Cryben and CodeAnt (if the public labels and licenses check out),
+then ApacheCryptoAPI-Bench (real project code) and PyCryptoBench (Python). CryptoAPI-Bench,
+CamBench and OWASP are pilot-only (rule 6). Cryben's paper says its corpus is in the
+supplementary material on OSF; confirm the download and the license.
 
 ## Work breakdown
 
@@ -77,19 +95,33 @@ PyCryptoBench (real code and Python), then CryptoAPI-Bench.
 4. **Run and score.** Run `eval/run.sh` against each converted benchmark, then
    `pqscope eval --corpus <converted> --runs <out> --out paper/data`, then cross-check with
    `eval/score.py`, as for RQ1. Claude Code can do the harness wiring.
-5. **Spot-check the mapping.** Hand-check 30 random converted labels per benchmark against the
+5. **Breakdowns.** Report these for every tool on every benchmark:
+   - **Recall by call style:** *direct* (the algorithm is named at the call site) versus
+     *indirect* (passed through a variable, a constant, a parameter or another file). Tag each
+     converted label as `direct` or `indirect` in the converter, following a rule written in
+     `MAPPING.md` before scoring. The pilot showed this is where tools differ most, and RQ1's
+     misses are all indirect.
+   - **Coverage:** how many of the benchmark's files each tool actually processed, from its own
+     output or logs, next to the total. In the pilot CBOMkit-action indexed nine more files after
+     a file was renamed, so file naming can change a tool's score without any change in its
+     analysis. Record any such sensitivity.
+6. **Spot-check the mapping.** Hand-check 30 random converted labels per benchmark against the
    benchmark's own description, and report the error rate.
-6. **Write up.** Add a "Generalization" subsection to RQ1 (about half a page; the body has
+7. **Write up.** Add a "Generalization" subsection to RQ1 (about half a page; the body has
    about 1.5 pages to spare), with a table of tool, benchmark, P, R and F1, plus one paragraph
    on what the drop from the in-house corpus means.
 
 ## What goes in the paper
 
-- One table: each tool's precision and recall on each external benchmark, next to its RQ1 score.
+- One table: each tool's recall (and precision where rule 5 allows) on each external benchmark,
+  next to its RQ1 score, with the files each tool processed.
+- Recall split into direct and indirect calls.
 - The drop in pqscope's recall from the in-house corpus to the external benchmarks, stated
   plainly.
 - Benchmarks where a competitor wins, named.
-- The Generative AI appendix updated with who did this work and whether AI tools were used.
+- The Generative AI appendix updated with who did this work and how AI tools were used, for
+  the pilot and the formal evaluation alike.
+- The pilot, in the appendix, labeled as a pilot.
 
 ## Open questions
 
