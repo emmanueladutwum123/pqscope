@@ -1,0 +1,9 @@
+tag:    external-freeze-v1
+commit: 3d7cd8c7d8c5c81b228ef2eca97463d005a635c5
+date:   2026-12-29
+
+The external-benchmark results are reported for this commit only (PLAN.md, rule 1).
+Changes after it to rules/, internal/discover/, internal/knowledge/ or policies/ do not
+affect the formal runs. Check out the tag to run them:
+
+    git checkout external-freeze-v1
