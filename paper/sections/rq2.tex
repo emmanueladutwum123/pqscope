@@ -111,9 +111,10 @@ groupings are confounded, and we measure each one's effect with the other held
 fixed. For each grouping we compute the information it carries about whether
 an endpoint is hybrid, as a share of the outcome's entropy, minus the same
 statistic with the grouping's labels shuffled, which removes the advantage of
-groupings with many small groups. The provider explains
-\data{rqtwo-info-as} of the outcome and the agency \data{rqtwo-info-agency}.
-Held within each agency, the provider still explains
+groupings with many small groups. The provider accounts for
+\data{rqtwo-info-as} of the outcome's entropy and the agency for
+\data{rqtwo-info-agency}.
+Held within each agency, the provider still accounts for
 \data{rqtwo-info-as-given-agency}; held within each provider, the agency adds
 \data{rqtwo-info-agency-given-as}. All four effects are significant against
 the shuffles ($p \le \data{rqtwo-info-maxp}$). The provider matters most even
@@ -124,7 +125,7 @@ at least \data{rqtwo-agency-min} TLS endpoints
 \data{rqtwo-agency-min-share} to \data{rqtwo-agency-max}.
 
 \paragraph{Certificates.} Post-quantum key exchange protects confidentiality
-only; authentication is still classical everywhere. Of the
+only; authentication is still classical on every endpoint we measured. Of the
 \data{rqtwo-cert-endpoints} TLS endpoints whose leaf certificate we recorded,
 \data{rqtwo-cert-rsa-share} use RSA keys (\data{rqtwo-cert-rsa2048-share}
 RSA-2048) and \data{rqtwo-cert-ecdsa-share} ECDSA keys; no other key type
