@@ -28,6 +28,8 @@ appendices hold the sections IMC requires: Ethics, Open Science and Generative A
   emmanueladutwum
   Emmanuel
   Adutwum
+  Alexander
+  Abakah
   PQSCOPE_REQUIRE_DOCKER=>ANONPQ_REQUIRE_DOCKER
   PQSCOPE_RUN_MAIN=>ANONPQ_RUN_MAIN
   pqscope_revision=>anonpq_revision

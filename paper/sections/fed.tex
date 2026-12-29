@@ -70,6 +70,17 @@ which terminate TLS in front of the application. The one strong
 link that negotiates a classical group, \texttt{councils.gov}, is hosted by a
 telecommunications carrier, and its source is equally silent.
 
+\paragraph{Why the code is silent.} The likeliest reading is separation of
+concerns: the application team writes the site and the hosting platform owns
+TLS, so key exchange is configured and upgraded where the application cannot
+see it. The code is not behind the deployment; key exchange was never its job.
+Our data fit this reading but do not establish it. We did not ask the agencies,
+and the deployment configuration where TLS settings would live is mostly not
+public. The reading also covers only transport. A platform can give visitors
+post-quantum key exchange, but it cannot migrate the keys, certificates and
+signatures an application uses itself, which is where RQ3 finds most of the
+quantum-vulnerable cryptography in open-source code.
+
 \paragraph{What follows for inventories.} M-26-15 asks agencies to inventory
 their cryptography, and a natural first step is the code they maintain. For
 public web services that step finds nothing to migrate and cannot tell
@@ -81,5 +92,8 @@ network layer does, is the only one of \tool{}'s layers that answers it.
 the weak links include repositories that only mention the agency's site. The
 homepage field is self-reported; repositories that build a site without naming
 it are missed. Applications behind these sites may use cryptography in services
-whose code is not public. The endpoint data are RQ2's, from one vantage point
+whose code is not public. A content-delivery network that terminates TLS
+opens a second connection to the agency's origin server; we measured only the
+visitor-facing connection, so a hybrid group at the edge says nothing about the
+hop behind it. The endpoint data are RQ2's, from one vantage point
 on \data{rqtwo-date}.
