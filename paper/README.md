@@ -15,8 +15,11 @@ appendices hold the sections IMC requires: Ethics, Open Science and Generative A
 
 **Before submitting:**
 
-- Write the Generative AI appendix (`sections/appendix.tex`). IMC requires it, and the
-  placeholder says what it needs to cover.
+- Generative AI appendix (`sections/appendix.tex`): written. When the blind relabeling goes
+  into RQ1, update it. **Alexander Abakah (co-author) used AI tools while labeling his blind
+  sample**, so the appendix has to say so, naming the tool and how it was used, and the RQ1 text
+  can't call his labels a purely human or AI-free reading. Its sentence "The only tool was
+  Claude Code" stops being true then.
 - Create the anonymized artifact repository with [Anonymous GitHub](https://anonymous.4open.science)
   and put its link on the submission site. It exists:
   `https://anonymous.4open.science/r/pq-readiness-imc27`, pinned to a commit, expiring

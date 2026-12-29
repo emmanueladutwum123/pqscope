@@ -18,8 +18,10 @@ runs is spread across layers that no single view captures: calls in source
 code, key sizes and group lists in configuration files, certificates on disk,
 libraries pulled in by lockfiles, code compiled into shipped binaries, and,
 finally, what a server actually negotiates with a client. The open-source tools
-available to build an inventory read one of these layers, almost always
-source code. A source scanner that sees a post-quantum library import cannot
+available to build an inventory mostly read one of these layers, usually
+source code; the broadest we know of adds configuration, dependencies and key
+material, but none we know of probes live endpoints or compares what the layers
+report. A source scanner that sees a post-quantum library import cannot
 tell whether the deployed endpoint uses it.
 
 We built \tool{} to close that gap and used it to measure where the migration

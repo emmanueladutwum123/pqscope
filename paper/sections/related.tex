@@ -14,7 +14,12 @@ cryptoscan-pqc~\cite{cryptoscanpqc}, pqc-migration-audit~\cite{pqcaudit} and
 Semgrep's rules~\cite{semgrep}) each cover one or two layers.
 Olewinski et al.\ evaluate open-source tools for cryptographic asset
 discovery in PQC readiness assessment~\cite{olewinski2026}; our corpus adds a
-per-layer measure of recall. Other work covers
+per-layer measure of recall. The closest tool is Crypsy, by N\"ather and
+Hirsch~\cite{naether2026}. It scans Go and Ruby source, configuration,
+dependency manifests and key material into a CycloneDX CBOM, and it is
+evaluated on a synthetic benchmark, Cryben, whose ground truth was written
+independently of the tool. It reads neither binaries nor live endpoints and
+does not compare what its layers report. Other work covers
 single layers in depth: Kestrel detects ML-KEM and ML-DSA implementations in
 stripped binaries from their constant tables~\cite{junaid2026}, and Cho et al.\
 flag quantum-vulnerable TLS from captured traffic~\cite{cho2026}. \tool{}'s
